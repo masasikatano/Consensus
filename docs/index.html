@@ -98,7 +98,8 @@ function rangeChart(el, items) {
   const H = P.t + rowH * items.length + 10;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
   items.forEach((it, i) => {
-    const min = it.low * 0.92, max = it.high * 1.05;
+    const lo = Math.min(it.low, it.current ?? it.low), hi = Math.max(it.high, it.current ?? it.high);
+    const min = lo * 0.97, max = hi * 1.03;
     const x = v => P.l + (W - P.l - P.r) * (v - min) / (max - min);
     const yy = P.t + rowH * i + 26;
     svg += `<text x="${P.l - 10}" y="${yy + 4}" text-anchor="end" font-size="13">${it.name}</text>`;
@@ -109,8 +110,11 @@ function rangeChart(el, items) {
     svg += `<text x="${x(it.high)}" y="${yy + 30}" text-anchor="middle" font-size="12" fill="#5b6470">${fmt(it.high)}</text>`;
     if (it.current) {
       const up = ((it.median / it.current - 1) * 100).toFixed(1);
-      svg += `<circle cx="${x(it.current)}" cy="${yy}" r="5" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>`;
-      svg += `<text x="${x(it.current)}" y="${yy - 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">現在値 ${fmt(it.current)}（+${up}%）</text>`;
+      const cx = x(it.current);
+      const anchor = cx < P.l + 90 ? "start" : (cx > W - P.r - 90 ? "end" : "middle");
+      const lx = anchor === "start" ? P.l : (anchor === "end" ? W - P.r : cx);
+      svg += `<circle cx="${cx}" cy="${yy}" r="5" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>`;
+      svg += `<text x="${lx}" y="${yy - 20}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#dc2626">現在値 ${fmt(it.current)}（+${up}%）</text>`;
     }
   });
   svg += "</svg>";
