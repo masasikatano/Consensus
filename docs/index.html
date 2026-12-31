@@ -131,7 +131,8 @@ fetch("data.json").then(r => r.json()).then(d => {
   document.getElementById("asof").textContent = d.asOf;
   let t = "<table><tr><th>項目</th><th>現在値（計測時点）</th>" + d.quarters.map(q => `<th>${q}</th>`).join("") + "</tr>";
   d.series.forEach(s => {
-    t += `<tr><td>${s.name}</td><td>—</td>` + s.values.map(v => `<td>${fmt(v)}${v === null ? "" : s.unit}</td>`).join("") + "</tr>";
+    const cur = s.current === undefined ? "—" : `${fmt(s.current)}${s.unit}<br><span class="note">${s.currentAsOf}</span>`;
+    t += `<tr><td>${s.name}</td><td>${cur}</td>` + s.values.map(v => `<td>${fmt(v)}${v === null ? "" : s.unit}</td>`).join("") + "</tr>";
   });
   d.equities.forEach(e => {
     const up = ((e.median / e.current - 1) * 100).toFixed(1);

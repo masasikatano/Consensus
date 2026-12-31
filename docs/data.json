@@ -83,7 +83,9 @@
     156.0,
     155.0,
     153.0
-   ]
+   ],
+   "current": 162.51,
+   "currentAsOf": "2026-12-30終値"
   },
   {
    "group": "rates",
@@ -96,7 +98,9 @@
     4.375,
     4.375,
     4.375
-   ]
+   ],
+   "current": 4.125,
+   "currentAsOf": "2026-12-09利上げ後（4.00〜4.25%）"
   },
   {
    "group": "rates",
@@ -109,33 +113,39 @@
     1.875,
     1.875,
     2.0
-   ]
+   ],
+   "current": 1.5,
+   "currentAsOf": "2026-12-18利上げ後"
   },
   {
    "group": "cpi",
    "id": "uscpi",
    "name": "米国CPI（四半期年率）",
-   "note": "Philadelphia Fed SPF 2026 Q4調査",
+   "note": "Philadelphia Fed SPF 2026 Q4調査。現在値は月次前年比で定義が異なる",
    "unit": "%",
    "values": [
     2.6,
     2.4,
     2.4,
     2.4
-   ]
+   ],
+   "current": 3.7,
+   "currentAsOf": "2026年11月分・前年比"
   },
   {
    "group": "cpi",
    "id": "uscpi_core",
    "name": "米国コアCPI（四半期年率）",
-   "note": "同上",
+   "note": "同上。現在値は月次前年比で定義が異なる",
    "unit": "%",
    "values": [
     2.8,
     2.6,
     2.5,
     2.5
-   ]
+   ],
+   "current": 2.9,
+   "currentAsOf": "2026年11月分・前年比"
   },
   {
    "group": "cpi",
@@ -148,7 +158,9 @@
     2.03,
     1.79,
     1.52
-   ]
+   ],
+   "current": 2.6,
+   "currentAsOf": "2026年11月分・前年比"
   }
  ],
  "returns": {
