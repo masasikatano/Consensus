@@ -153,12 +153,15 @@ fetch("data.json").then(r => r.json()).then(d => {
     const tp = d.equities.find(e => e.name.startsWith("TOPIX"));
     const spRet = (sp.median / sp.current - 1) * 100 + r.divSP;
     const tpRet = (tp.median / tp.current - 1) * 100 + r.divTOPIX;
+    const nk = d.equities.find(e => e.name.startsWith("日経平均"));
+    const nkRet = nk ? (nk.median / nk.current - 1) * 100 + (r.divNikkei ?? 0) : null;
     const rows = [
       ["ドル建て米国債（10年）", r.us10y, fx],
       ["円建て日本国債（10年）", r.jp10y, 0],
       ["ドル建てS&P 500", spRet, fx],
       ["ドル建て為替ヘッジ付きS&P 500", spRet - r.hedgeCost, 0],
       ["円建てTOPIX", tpRet, 0],
+      ...(nkRet === null ? [] : [["円建て日経平均", nkRet, 0]]),
     ];
     const pc = v => (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
     let rt = "<table><tr><th>投資先</th><th>現地通貨リターン</th><th>為替要因</th><th>円換算リターン</th><th>売却額（概算）</th></tr>";
@@ -168,7 +171,7 @@ fetch("data.json").then(r => r.json()).then(d => {
     });
     document.getElementById("returns").innerHTML = rt + "</table>";
     document.getElementById("returns-note").textContent =
-      `前提：${r.buyDate}に各${(r.principal / 10000).toLocaleString()}万円購入、${r.sellDate}売却。ドル円 ${r.fxBuy}円（${r.fxBuyAsOf}）→ ${fxSell}円（コンセンサスQ4）。債券は購入時利回り（米10年${r.us10y}%・日本10年${r.jp10y}%、${r.yieldAsOf}）のまま売却時も利回り不変。株式は配当込み（S&P約${r.divSP}%・TOPIX約${r.divTOPIX}%）、ヘッジコスト約${r.hedgeCost}%。税金・手数料除く。利回りが1pt上昇すれば10年債は約8%値下がりする。コンセンサスが実現した場合の試算であり、予測そのものではない。`;
+      `前提：${r.buyDate}に各${(r.principal / 10000).toLocaleString()}万円購入、${r.sellDate}売却。ドル円 ${r.fxBuy}円（${r.fxBuyAsOf}）→ ${fxSell}円（コンセンサスQ4）。債券は購入時利回り（米10年${r.us10y}%・日本10年${r.jp10y}%、${r.yieldAsOf}）のまま売却時も利回り不変。株式は配当込み（S&P約${r.divSP}%・TOPIX約${r.divTOPIX}%・日経平均約${r.divNikkei ?? 0}%、日経平均中央値は11月実施のReuters調査）、ヘッジコスト約${r.hedgeCost}%。税金・手数料除く。利回りが1pt上昇すれば10年債は約8%値下がりする。コンセンサスが実現した場合の試算であり、予測そのものではない。`;
   }
 }).catch(e => { document.querySelector("main").insertAdjacentHTML("beforeend", `<p>data.json の読み込みに失敗しました: ${e}</p>`); });
 </script>

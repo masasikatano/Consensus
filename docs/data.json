@@ -162,6 +162,7 @@
   "yieldAsOf": "2026-12-29〜30時点",
   "divSP": 1.2,
   "divTOPIX": 2.0,
-  "hedgeCost": 2.5
+  "hedgeCost": 2.5,
+  "divNikkei": 1.8
  }
 }
