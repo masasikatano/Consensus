@@ -1,6 +1,6 @@
 ---
 name: consensus-update
-description: 2027年市場予測コンセンサス（masasikatano/Consensus）の情報収集と更新。ドル円・S&P 500・TOPIX・FRB/日銀政策金利・米国/日本CPIの四半期コンセンサスと政策3項目を原典照合して docs/data.json を更新し、GitHub Pages へ push する。
+description: 2027年市場予測コンセンサス（masasikatano/consensus）の情報収集と更新。ドル円・S&P 500・TOPIX・FRB/日銀政策金利・米国/日本CPIの四半期コンセンサスと政策3項目を原典照合して docs/data.json を更新し、GitHub Pages へ push する。
 ---
 
 # Consensus Update（2027年市場予測コンセンサス更新）
@@ -81,7 +81,7 @@ Google AI Mode（https://www.google.com/search?hl=en&cs=0&udm=50&zs=1 ）は出�
 4. JSON構文を検証し、ローカル配信（`python3 -m http.server`）で index と data.json が200を返すこと、グラフにはみ出し・重なりがないことを確認する
 5. レポートを更新する（`report-YYYYMMDD.md` を新規作成し、旧版は残す）。数値の変更理由と照合結果を書く
 6. commit して main へ push する。push 経路は SSH（ssh.github.com:443、デプロイキー `~/.ssh/id_ed25519`、IdentitiesOnly と UserKnownHostsFile=/home/hatch/.ssh/known_hosts の明示が必須）
-7. GitHub Pages（https://masasikatano.github.io/Consensus/ ）への反映を確認する（data.json の新値が取得できること。デプロイに1分程度かかる場合がある）
+7. GitHub Pages（https://masasikatano.github.io/consensus/ ）への反映を確認する（data.json の新値が取得できること。デプロイに1分程度かかる場合がある）
 8. 変更点（項目・旧値→新値・理由）と未更新項目を簡潔に報告する
 
 ## 禁止事項
